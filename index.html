@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173954">
+  <meta name="description" content="Turn text into a typographic poster of sorted characters.">
+  <title>Character Sorter by Buildiful®</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/buildiful-analytics.js"
+    data-measurement-id="G-TG14RBXLTF"
+    data-tool-name="Character Sorter"
+    data-privacy-url="./privacy.html"
+    data-events="sample_loaded,poster_exported"></script>
+  <script src="./js/theme.js"></script>
+  <script defer src="./js/sort-core.js"></script>
+  <script defer src="./js/character-sorter.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website">
+          <img src="./assets/buildiful-logo-white.png" alt="Buildiful®">
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="tool-name" href="https://buildiful.github.io/character-sorter/" aria-current="page">Character Sorter</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="workspace">
+        <section class="controls" aria-label="Poster settings">
+          <div class="panel input-panel">
+            <div class="label-row"><label class="field-label" for="source">Text</label><output id="count" for="source">0 / 2,000</output></div>
+            <textarea id="source" rows="8" placeholder="Enter or paste text" spellcheck="false" aria-describedby="count message"></textarea>
+            <div class="input-actions"><button id="sample" type="button" class="secondary">Try a poem</button><button id="clear" type="button" class="secondary">Clear</button></div>
+            <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+          </div>
+          <div class="panel settings">
+            <div class="field"><label for="sortOrder">Sort by</label><select id="sortOrder"><option value="alphabetical">Alphabetical</option><option value="reverse">Reverse alphabetical</option><option value="frequency">Frequency</option><option value="unicode">Unicode order</option></select></div>
+            <label class="check-row"><input id="includeSymbols" type="checkbox" checked> Include numbers and symbols</label>
+          </div>
+          <section class="panel export-settings" aria-label="Export settings">
+            <h2>Export</h2>
+            <div class="field"><label for="paper">Paper</label><select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+            <div class="color-row"><label for="background">Background</label><input id="background" type="color" value="#f7f3e8"></div>
+            <div class="color-row"><label for="originalColor">Original text</label><input id="originalColor" type="color" value="#26332f"></div>
+            <div class="color-row"><label for="sortedColor">Sorted text</label><input id="sortedColor" type="color" value="#284c43"></div>
+            <div class="field"><label for="originalFont">Original font</label><select id="originalFont"></select></div>
+            <div class="field"><label for="sortedFont">Sorted font</label><select id="sortedFont"></select></div>
+            <button id="reset" type="button" class="secondary">Reset style</button>
+            <button id="exportPdf" type="button" class="export-button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Export PDF</button>
+          </section>
+        </section>
+        <section class="panel preview-panel" aria-label="Poster preview">
+          <div class="preview-heading"><h1>Poster preview</h1><span id="sortedCount" class="muted" aria-live="polite"></span></div>
+          <div class="preview-stage">
+            <div id="emptyPreview" class="empty-poster"><canvas id="demoPoster" aria-hidden="true" hidden></canvas><p id="emptyHint">Enter text to get started.</p></div>
+            <canvas id="poster" role="img" aria-label="Poster showing original text above a grid of sorted characters" hidden></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://buildiful.github.io/">More Tools</a>
+          <a href="./privacy.html">Privacy</a>
+          <span>v1.0.0</span>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <div id="analyticsConsentRoot"></div>
+</body>
+</html>
